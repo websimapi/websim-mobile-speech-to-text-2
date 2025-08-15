@@ -1,0 +1,44 @@
+/* ...existing styles... */
+:root { --border:#e5e5e5; --text:#111; --muted:#666; --bg:#fff; --brand:#111; --brand-cta:#0b57d0; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; font-family: "Noto Sans", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text); background: var(--bg);
+}
+.app-header { padding: 20px 16px 8px; border-bottom: 1px solid var(--border); }
+.app-header h1 { margin: 0; font-size: 20px; }
+.sub { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+.app { padding: 12px 16px 64px; max-width: 900px; margin: 0 auto; }
+.controls .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.btn {
+  appearance: none; border: 1px solid var(--border); background: #fff; color: var(--text);
+  padding: 10px 14px; border-radius: 10px; font-weight: 600; cursor: pointer; transition: transform .08s ease, box-shadow .08s ease, background .2s;
+}
+.btn:hover { box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--brand-cta); color: #fff; border-color: var(--brand-cta); }
+.btn .icon { margin-right: 6px; }
+.options label { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+.options select, .options input { padding: 8px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--text); }
+.notice { font-size: 14px; color: var(--muted); }
+.hidden { display: none; }
+
+.transcript { margin-top: 14px; border: 1px solid var(--border); border-radius: 12px; padding: 12px; min-height: 180px; background: #fff; }
+.line { padding: 8px 10px; border-radius: 10px; }
+.line + .line { margin-top: 8px; }
+.live { background: #fafafa; border: 1px dashed var(--border); color: var(--muted); }
+.lines { display: flex; flex-direction: column; }
+.timestamp { color: var(--muted); font-size: 12px; margin-right: 6px; }
+
+#meter { width: 100%; height: 36px; border: 1px solid var(--border); border-radius: 999px; background: #fafafa; }
+
+.app-footer { position: sticky; bottom: 0; padding: 10px 16px; border-top: 1px solid var(--border); background: rgba(255,255,255,.85); backdrop-filter: saturate(150%) blur(6px); font-size: 12px; color: var(--muted); }
+
+/* Small tweaks for mobile */
+@media (max-width: 560px) {
+  .btn { padding: 10px 12px; }
+  .options label { width: 100%; }
+}
+/* ...existing styles... */
+

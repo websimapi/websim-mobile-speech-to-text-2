@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ...existing content... -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mobile Speech to Text</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "mitt": "https://esm.sh/mitt@3.0.1"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- ...existing content... -->
+  <header class="app-header" role="banner">
+    <h1>Speech to Text</h1>
+    <p class="sub">Fast, mobile-friendly dictation in your browser.</p>
+  </header>
+
+  <main class="app" role="main">
+    <section class="controls" aria-label="Recording controls">
+      <div class="row">
+        <button id="recordBtn" class="btn primary" aria-pressed="false">
+          <span class="icon" aria-hidden="true">🎙️</span>
+          <span class="label">Start</span>
+        </button>
+
+        <button id="clearBtn" class="btn" title="Clear transcript">Clear</button>
+        <button id="copyBtn" class="btn" title="Copy transcript">Copy</button>
+        <button id="downloadBtn" class="btn" title="Download .txt">Download</button>
+      </div>
+
+      <div class="row options">
+        <label>
+          Language
+          <select id="langSelect" aria-label="Recognition language">
+            <option value="en-US" selected>English (US)</option>
+            <option value="en-GB">English (UK)</option>
+            <option value="es-ES">Español (España)</option>
+            <option value="fr-FR">Français</option>
+            <option value="de-DE">Deutsch</option>
+            <option value="it-IT">Italiano</option>
+            <option value="pt-BR">Português (Brasil)</option>
+            <option value="ja-JP">日本語</option>
+            <option value="ko-KR">한국어</option>
+            <option value="zh-CN">中文 (简体)</option>
+          </select>
+        </label>
+        <label class="switch">
+          <input type="checkbox" id="continuousToggle" checked>
+          <span>Continuous</span>
+        </label>
+        <label class="switch">
+          <input type="checkbox" id="interimToggle" checked>
+          <span>Interim</span>
+        </label>
+        <label class="switch">
+          <input type="checkbox" id="autoPunctToggle" checked>
+          <span>Auto punctuation</span>
+        </label>
+      </div>
+
+      <div class="row">
+        <canvas id="meter" width="600" height="36" aria-hidden="true"></canvas>
+      </div>
+
+      <div id="supportNotice" role="status" aria-live="polite" class="notice hidden"></div>
+    </section>
+
+    <section class="transcript" aria-label="Transcript">
+      <div id="liveLine" class="line live" aria-live="polite"></div>
+      <div id="finalLines" class="lines" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer" role="contentinfo">
+    <p>Tip: On mobile, keep the screen awake while dictating to avoid OS pausing the mic.</p>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
