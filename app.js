@@ -20,6 +20,7 @@ const els = {
 
 let engine = null;
 let isRecording = false;
+let lastFinalText = ''; // track last final to dedupe
 
 // Initialize
 (async function init() {
@@ -94,19 +95,35 @@ function onEngineEnd() {
 
 function appendFinal(text) {
   if (!text) return;
-  const line = document.createElement('div');
-  line.className = 'line';
-  const ts = document.createElement('span');
-  ts.className = 'timestamp';
-  ts.textContent = timeNow();
-  const content = document.createElement('span');
-  content.textContent = text;
-  line.appendChild(ts);
-  line.appendChild(content);
-  els.finalLines.appendChild(line);
+  const normalized = text.trim();
+  if (!normalized) return;
+
+  const lastLine = els.finalLines.lastElementChild?.querySelector?.('span:last-child');
+  const lastText = lastLine ? lastLine.textContent.trim() : '';
+
+  // If identical to last final, ignore
+  if (normalized === lastText || normalized === lastFinalText) {
+    return;
+  }
+  // If new final extends the previous one, replace previous line content
+  if (lastText && (normalized.startsWith(lastText) || lastText.startsWith(normalized))) {
+    lastLine.textContent = normalized;
+  } else {
+    const line = document.createElement('div');
+    line.className = 'line';
+    const ts = document.createElement('span');
+    ts.className = 'timestamp';
+    ts.textContent = timeNow();
+    const content = document.createElement('span');
+    content.textContent = normalized;
+    line.appendChild(ts);
+    line.appendChild(content);
+    els.finalLines.appendChild(line);
+    line.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }
+
+  lastFinalText = normalized;
   els.liveLine.textContent = '';
-  // Keep scroll near bottom on mobile
-  line.scrollIntoView({ behavior: 'smooth', block: 'end' });
 }
 
 function clearTranscript() {

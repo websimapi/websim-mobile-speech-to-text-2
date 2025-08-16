@@ -31,7 +31,7 @@ export function createSpeechEngine(handlers = {}) {
         if (res.isFinal) final += res[0].transcript;
         else interim += res[0].transcript;
       }
-      if (interim) onInterim(format(interim, currentConfig.autoPunctuation));
+      if (interim) onInterim(interim);
       if (final.trim()) onFinal(format(final, currentConfig.autoPunctuation));
     };
   }
@@ -98,4 +98,3 @@ export function createSpeechEngine(handlers = {}) {
   };
 }
 /* ...existing code... */
-
