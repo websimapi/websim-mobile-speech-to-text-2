@@ -1,7 +1,6 @@
 import mitt from 'mitt';
 /* ...existing code... */
 import { createSpeechEngine } from './stt.js';
-import { createAudioMeter } from './audio-visualizer.js';
 
 const bus = mitt();
 
@@ -16,13 +15,11 @@ const els = {
   autoPunctToggle: document.getElementById('autoPunctToggle'),
   supportNotice: document.getElementById('supportNotice'),
   liveLine: document.getElementById('liveLine'),
-  finalLines: document.getElementById('finalLines'),
-  meter: document.getElementById('meter')
+  finalLines: document.getElementById('finalLines')
 };
 
 let engine = null;
 let isRecording = false;
-let meterStop = null;
 
 // Initialize
 (async function init() {
@@ -56,14 +53,6 @@ let meterStop = null;
   els.interimToggle.addEventListener('change', (e) => engine.setInterim(e.target.checked));
   els.continuousToggle.addEventListener('change', (e) => engine.setContinuous(e.target.checked));
   els.autoPunctToggle.addEventListener('change', (e) => engine.setAutoPunct(e.target.checked));
-
-  // Audio meter
-  try {
-    const { stop } = await createAudioMeter(els.meter);
-    meterStop = stop;
-  } catch (err) {
-    // If mic is blocked initially, ignore. We'll request later when recording.
-  }
 })();
 
 async function toggleRecording() {
@@ -173,5 +162,3 @@ function flash(msg) {
 function pulseButton() {
   els.recordBtn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.03)' }, { transform: 'scale(1)' }], { duration: 240, easing: 'ease-out' });
 }
-/* ...existing code... */
-
