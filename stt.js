@@ -24,15 +24,15 @@ export function createSpeechEngine(handlers = {}) {
     recognition.onend = () => onEnd();
     recognition.onerror = (e) => onError(humanizeError(e));
     recognition.onresult = (e) => {
-      let interim = '';
-      let final = '';
-      for (let i = e.resultIndex; i < e.results.length; i++) {
-        const res = e.results[i];
-        if (res.isFinal) final += res[0].transcript;
-        else interim += res[0].transcript;
+      // Only process the most recent result to avoid duplicate concatenations
+      const res = e.results[e.results.length - 1];
+      if (!res) return;
+      if (res.isFinal) {
+        onFinal(format(res[0].transcript, currentConfig.autoPunctuation));
+        onInterim(''); // clear interim after final
+      } else {
+        onInterim(res[0].transcript);
       }
-      if (interim) onInterim(interim);
-      if (final.trim()) onFinal(format(final, currentConfig.autoPunctuation));
     };
   }
 
