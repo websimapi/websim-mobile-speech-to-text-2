@@ -11,6 +11,7 @@ export function createSpeechEngine(handlers = {}) {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   const supported = !!SR;
   let recognition = null;
+  let lastProcessedIndex = -1;
   let currentConfig = {
     lang: 'en-US',
     interimResults: true,
@@ -24,15 +25,16 @@ export function createSpeechEngine(handlers = {}) {
     recognition.onend = () => onEnd();
     recognition.onerror = (e) => onError(humanizeError(e));
     recognition.onresult = (e) => {
-      // Only process the most recent result to avoid duplicate concatenations
-      const res = e.results[e.results.length - 1];
-      if (!res) return;
-      if (res.isFinal) {
-        onFinal(format(res[0].transcript, currentConfig.autoPunctuation));
-        onInterim(''); // clear interim after final
-      } else {
-        onInterim(res[0].transcript);
+      if (!e.results) return;
+      let interimText = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        if (i <= lastProcessedIndex) continue;
+        const r = e.results[i];
+        if (r.isFinal) onFinal(format(r[0].transcript, currentConfig.autoPunctuation));
+        else interimText = r[0].transcript;
       }
+      lastProcessedIndex = e.results.length - 1;
+      onInterim(interimText);
     };
   }
 
@@ -74,6 +76,7 @@ export function createSpeechEngine(handlers = {}) {
     if (!supported) throw new Error('Speech recognition not supported in this browser.');
     Object.assign(currentConfig, cfg);
     applyConfig();
+    lastProcessedIndex = -1;
     try {
       recognition.start();
     } catch (err) {

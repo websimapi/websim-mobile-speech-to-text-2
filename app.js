@@ -106,7 +106,7 @@ function appendFinal(text) {
     return;
   }
   // If new final extends the previous one, replace previous line content
-  if (lastText && (normalized.startsWith(lastText) || lastText.startsWith(normalized))) {
+  if (lastText && normalized.startsWith(lastText)) {
     lastLine.textContent = normalized;
   } else {
     const line = document.createElement('div');
